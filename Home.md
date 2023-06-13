@@ -91,6 +91,115 @@ void loop() {
 }
 ```
 
+### Primeri koristenja efekata
+
+1. Blink efekat na prvom registru, pinu 1:
+```cpp
+#include <ShiftRegister74HC595.h>
+
+const int dataPin = 2;
+const int latchPin = 3;
+const int clockPin = 4;
+
+ShiftRegister74HC595 sr(dataPin, latchPin, clockPin, 1);
+
+void setup() {
+  sr.clearRegisters();
+  sr.updateRegisters();
+}
+
+void loop() {
+  sr.blinkEffect(0, 1, 500);
+  delay(1000);
+}
+```
+
+2. Fade efekat na drugom registru, pinu 7:
+```cpp
+#include <ShiftRegister74HC595.h>
+
+const int dataPin = 2;
+const int latchPin = 3;
+const int clockPin = 4;
+
+ShiftRegister74HC595 sr(dataPin, latchPin, clockPin, 1);
+
+void setup() {
+  sr.clearRegisters();
+  sr.updateRegisters();
+}
+
+void loop() {
+  sr.fadeEffect(0, 7, 2000);
+  delay(1000);
+}
+```
+
+3. Pulse efekat na trećem registru, pinu 2:
+```cpp
+#include <ShiftRegister74HC595.h>
+
+const int dataPin = 2;
+const int latchPin = 3;
+const int clockPin = 4;
+
+ShiftRegister74HC595 sr(dataPin, latchPin, clockPin, 1);
+
+void setup() {
+  sr.clearRegisters();
+  sr.updateRegisters();
+}
+
+void loop() {
+  sr.pulseEffect(0, 2, 1500);
+  delay(1000);
+}
+```
+
+4. Random blink efekat na svim registrima, pinu 3:
+```cpp
+#include <ShiftRegister74HC595.h>
+
+const int dataPin = 2;
+const int latchPin = 3;
+const int clockPin = 4;
+
+ShiftRegister74HC595 sr(dataPin, latchPin, clockPin, 3);
+
+void setup() {
+  sr.clearRegisters();
+  sr.updateRegisters();
+}
+
+void loop() {
+  sr.randomBlinkEffect(0, 3, 300);
+  delay(1000);
+}
+```
+
+5. Wave efekat preko svih pinova:
+```cpp
+#include <ShiftRegister74HC595.h>
+
+const int dataPin = 2;
+const int latchPin = 3;
+const int clockPin = 4;
+
+ShiftRegister74HC595 sr(dataPin, latchPin, clockPin, 3);
+
+void setup() {
+  sr.clearRegisters();
+  sr.updateRegisters();
+}
+
+void loop() {
+  sr.waveEffect(3000, 100);
+  delay(1000);
+}
+```
+
+Napomena: Uverite se da su shift registeri pravilno povezani sa odgovarajućim pinovima na Arduino ploči pre izvršavanja ovih primera.
+
 ### Autor
 
 ShiftRegister74HC595 biblioteka je razvijena od strane [Radenka Bogdanovića](https://github.com/rasho/).
