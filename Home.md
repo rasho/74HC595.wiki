@@ -4,7 +4,7 @@
 
 ### Instalacija
 
-1. Preuzmite najnoviju verziju biblioteke sa [ShiftRegister74HC595 GitHub stranice](https://github.com/your-github-username/ShiftRegister74HC595).
+1. Preuzmite najnoviju verziju biblioteke sa [ShiftRegister74HC595 GitHub stranice](https://github.com/rasho/74HC595).
 2. Otvorite Arduino IDE.
 3. Izaberite "Sketch" -> "Include Library" -> "Add .ZIP Library".
 4. Pronađite preuzetu ShiftRegister74HC595 biblioteku i odaberite je.
