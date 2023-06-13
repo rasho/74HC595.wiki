@@ -72,9 +72,7 @@ void loop() {
   shiftRegister.updateRegisters();
   
   // Uključi pin 7 na drugom registru
-  shiftRegister.setOutput(1, 
-
-7, HIGH);
+  shiftRegister.setOutput(1, 7, HIGH);
   shiftRegister.updateRegisters();
   
   // Uključi pin 2 na trećem registru
