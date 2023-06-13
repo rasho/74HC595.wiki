@@ -196,7 +196,7 @@ void loop() {
 }
 ```
 
-Napomena: Uverite se da su shift registeri pravilno povezani sa odgovarajućim pinovima na Arduino ploči pre izvršavanja ovih primera.
+**Napomena:** Uverite se da su shift registeri pravilno povezani sa odgovarajućim pinovima na Arduino ploči pre izvršavanja ovih primera.
 
 ### Autor
 
