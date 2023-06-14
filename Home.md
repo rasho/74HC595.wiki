@@ -10,7 +10,7 @@ ShiftRegisterMulti je Arduino biblioteka koja olakšava upravljanje sa više 74H
 
 ## Uključivanje biblioteke
 
-Da biste koristili biblioteku u svom kodu, dodajte liniju `#include <ShiftRegisterMulti.h>` na vrhu vašeg programa.
+Da biste koristili biblioteku u svom kodu, dodajte liniju `#include <ShiftRegister74HC595.h>` na vrhu vašeg programa.
 
 ## Kreiranje objekta
 
@@ -148,7 +148,7 @@ Ovde je jednostavan primer koji demonstrira korišćenje biblioteke:
 
 
 ```cpp
-#include <ShiftRegisterMulti.h>
+#include <ShiftRegister74HC595.h>
 
 const int dataPin = 2;
 const int latchPin = 3;
