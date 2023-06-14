@@ -1,207 +1,180 @@
-## ShiftRegister74HC595 Arduino biblioteka
+# ShiftRegisterMulti biblioteka
 
-**ShiftRegister74HC595** je Arduino biblioteka koja omogućava upravljanje multipleksiranim izlazima koristeći 74HC595 shift registre. Ova biblioteka olakšava kontrolu više registara sa samo tri Arduino pinova.
+ShiftRegisterMulti je Arduino biblioteka koja olakšava upravljanje sa više 74HC595 shift registara. Omogućava istovremeno aktiviranje pinova na više registara, podržava podešavanje stanja izlaza, podešavanje načina rada pinova i očitavanje stanja ulaza.
 
-### Instalacija
+## Instalacija
 
-1. Preuzmite najnoviju verziju biblioteke sa [ShiftRegister74HC595 GitHub stranice](https://github.com/rasho/74HC595).
-2. Otvorite Arduino IDE.
-3. Izaberite "Sketch" -> "Include Library" -> "Add .ZIP Library".
-4. Pronađite preuzetu ShiftRegister74HC595 biblioteku i odaberite je.
-5. Biblioteka će se automatski instalirati i biće spremna za upotrebu.
+1. Preuzmite biblioteku kao ZIP arhivu sa GitHub-a.
+2. U Arduino IDE-u idite na Sketch > Include Library > Add .ZIP Library.
+3. Izaberite preuzetu ZIP arhivu biblioteke i kliknite na "Open".
 
-### Uputstvo za korišćenje
+## Uključivanje biblioteke
 
-1. Uključite biblioteku u svoj Arduino projekat:
+Da biste koristili biblioteku u svom kodu, dodajte liniju `#include <ShiftRegisterMulti.h>` na vrhu vašeg programa.
+
+## Kreiranje objekta
+
+Da biste koristili biblioteku, prvo je potrebno kreirati objekat `ShiftRegisterMulti`. Prilikom kreiranja objekta, morate proslediti parametre za pinove podataka, luka za zaključavanje i takta, broj registara i broj pinova po registru. Na primer:
 
 ```cpp
-#include <ShiftRegister74HC595.h>
+ShiftRegisterMulti shiftRegisters(dataPin, latchPin, clockPin, numRegisters, numPinsPerRegister);
 ```
 
-2. Kreirajte instancu klase `ShiftRegister74HC595`:
+## Metode
+
+### `begin()`
+
+Metoda `begin()` inicijalizuje pinove kao izlazne pinove. Pozovite ovu metodu pre korišćenja bilo koje druge metode biblioteke.
+
+### `setOutput(registerIndex, pinIndex, state)`
+
+Metoda `setOutput()` postavlja stanje izlaza određenog pina na željeno stanje (HIGH ili LOW). Parametri `registerIndex` i `pinIndex` definišu kojem registru i pinu pripada izlaz. Parametar `state` je željeno stanje izlaza (true za HIGH, false za LOW).
 
 ```cpp
-ShiftRegister74HC595 shiftRegister(dataPin, latchPin, clockPin, numRegisters);
+shiftRegisters.setOutput(registerIndex, pinIndex, state);
 ```
 
-   Gde:
-   - `dataPin`, `latchPin` i `clockPin` su brojevi pinova koje ste povezali sa odgovarajućim pinovima 74HC595 shift registra.
-   - `numRegisters` je broj shift registara koje koristite.
+### `setAllOutputs(state)`
 
-3. Postavite izlaze na shift registru koristeći metodu `setOutput`:
+Metoda `setAllOutputs()` postavlja stanje svih izlaza na željeno stanje (HIGH ili LOW). Parametar `state` je željeno stanje izlaza (true za HIGH, false za LOW).
 
 ```cpp
-shiftRegister.setOutput(registerIndex, pin, value);
+shiftRegisters.setAllOutputs(state);
 ```
 
-   Gde:
-   - `registerIndex` je indeks registra (počevši od 0) na kojem se nalazi pin koji želite da postavite.
-   - `pin` je broj pina (0-7) na odabranom registru.
-   - `value` je vrednost koju želite da postavite na odabrani pin (HIGH ili LOW).
+### `setAllOutputsLow()`
 
-4. Ažurirajte registre kako biste primenili promene koristeći metodu `updateRegisters`:
+Metoda `setAllOutputsLow()` postavlja stanje svih izlaza na LOW (isključeno).
 
 ```cpp
-shiftRegister.updateRegisters();
+shiftRegisters.setAllOutputsLow();
 ```
 
-5. Možete koristiti dodatne funkcije za efekte kao što su `blinkEffect`, `fadeEffect`, `pulseEffect`, `randomBlinkEffect`, `waveEffect`, `fadingTrailEffect`, `sparkleEffect` i `runningLightsEffect` za postizanje različitih vizuelnih efekata na registru.
+### `setAllOutputsHigh()`
 
-### Primer koda
+Metoda `setAllOutputsHigh()` postavlja stanje svih izlaza na HIGH (uključeno).
 
 ```cpp
-#include <ShiftRegister74HC595.h>
-
-#define DATA_PIN 2
-#define LATCH_PIN 3
-#define CLOCK_PIN 4
-#define NUM_REGISTERS 3
-
-ShiftRegister74HC595 shiftRegister(DATA_PIN, LATCH_PIN, CLOCK_PIN, NUM_REGISTERS);
-
-void setup() {
-  // Postavite pinove kao izlaze
-  pinMode(DATA_PIN, OUTPUT);
-  pinMode(LATCH_PIN, OUTPUT);
-  pinMode(CLOCK_PIN, OUTPUT);
-}
-
-void loop() {
-  // Uključi pin 1 na prvom registru
-  shiftRegister.setOutput(0, 1, HIGH);
-  shiftRegister.updateRegisters();
-  
-  // Uključi pin 7 na drugom registru
-  shiftRegister.setOutput(1, 7, HIGH);
-  shiftRegister.updateRegisters();
-  
-  // Uključi pin 2 na trećem registru
-  shiftRegister.setOutput(2, 2, HIGH);
-  shiftRegister.updateRegisters();
-  
-  delay(1000);
-  
-  // Isključi sve pinove
-  shiftRegister.clearRegisters();
-  shiftRegister.updateRegisters();
-  
-  delay(1000);
-}
+shiftRegisters.setAllOutputsHigh();
 ```
 
-### Primeri koristenja efekata
+### `setClockFrequency(frequency)`
 
-1. Blink efekat na prvom registru, pinu 1:
+Metoda `set
+
+ClockFrequency()` podešava frekvenciju takta shift registara. Parametar `frequency` je željena frekvencija takta u hercima.
+
 ```cpp
-#include <ShiftRegister74HC595.h>
+shiftRegisters.setClockFrequency(frequency);
+```
+
+### `getInputState(registerIndex, pinIndex)`
+
+Metoda `getInputState()` vraća trenutno stanje ulaza određenog pina. Parametri `registerIndex` i `pinIndex` definišu kojem registru i pinu pripada ulaz. Metoda vraća true ako je ulaz HIGH ili false ako je LOW.
+
+```cpp
+bool state = shiftRegisters.getInputState(registerIndex, pinIndex);
+```
+
+### `updateRegisters()`
+
+Metoda `updateRegisters()` ažurira stanje registara i primenjuje promene na izlazima. Ova metoda se obično poziva nakon podešavanja stanja izlaza.
+
+```cpp
+shiftRegisters.updateRegisters();
+```
+
+### `setPinMode(registerIndex, pinIndex, pinMode)`
+
+Metoda `setPinMode()` postavlja način rada određenog pina. Parametri `registerIndex` i `pinIndex` definišu kojem registru i pinu pripada pinMode. Parametar `pinMode` može biti INPUT, OUTPUT ili INPUT_PULLUP.
+
+```cpp
+shiftRegisters.setPinMode(registerIndex, pinIndex, pinMode);
+```
+
+### `getPinMode(registerIndex, pinIndex)`
+
+Metoda `getPinMode()` vraća trenutni način rada određenog pina. Parametri `registerIndex` i `pinIndex` definišu kojem registru i pinu pripada pinMode. Metoda vraća vrednost INPUT, OUTPUT ili INPUT_PULLUP.
+
+```cpp
+int pinMode = shiftRegisters.getPinMode(registerIndex, pinIndex);
+```
+
+### `setOutputHoldTime(holdTime)`
+
+Metoda `setOutputHoldTime()` postavlja vreme zadržavanja stanja izlaza nakon ažuriranja registara. Parametar `holdTime` je vreme u mikrosekundama.
+
+```cpp
+shiftRegisters.setOutputHoldTime(holdTime);
+```
+
+### `getOutputHoldTime()`
+
+Metoda `getOutputHoldTime()` vraća trenutno podešeno vreme zadržavanja stanja izlaza.
+
+```cpp
+int holdTime = shiftRegisters.getOutputHoldTime();
+```
+
+### `readInputStates(inputStates)`
+
+Metoda `readInputStates()` očitava trenutno stanje svih ulaza i smešta ga u niz `inputStates`. Parametar `inputStates` je pokazivač na niz boolean vrednosti gde će se sačuvati stanja ulaza.
+
+```cpp
+bool inputStates[numRegisters * numPinsPerRegister];
+shiftRegisters.readInputStates(inputStates);
+```
+
+### `setClockDivision(clockDivision)`
+
+Metoda `setClockDivision()` postavlja deljenje takta. Parametar `clockDivision` je faktor deljenja takta.
+
+```cpp
+shiftRegisters.setClockDivision(clockDivision);
+```
+
+### `getClockDivision()`
+
+Metoda `getClockDivision()` vraća trenutno podešeno deljenje takta.
+
+```cpp
+int clockDivision = shiftRegisters.getClockDivision();
+```
+
+## Primer
+
+Ovde je jednostavan primer koji demonstrira korišćenje biblioteke:
+
+
+
+```cpp
+#include <ShiftRegisterMulti.h>
 
 const int dataPin = 2;
 const int latchPin = 3;
 const int clockPin = 4;
+const int numRegisters = 2;
+const int numPinsPerRegister = 8;
 
-ShiftRegister74HC595 sr(dataPin, latchPin, clockPin, 1);
+ShiftRegisterMulti shiftRegisters(dataPin, latchPin, clockPin, numRegisters, numPinsPerRegister);
 
 void setup() {
-  sr.clearRegisters();
-  sr.updateRegisters();
+  shiftRegisters.begin();
 }
 
 void loop() {
-  sr.blinkEffect(0, 1, 500);
-  delay(1000);
+  // Uključivanje pinova 1 i 8 na prvom i drugom registru
+  shiftRegisters.setOutput(0, 0, HIGH);
+  shiftRegisters.setOutput(1, 7, HIGH);
+
+  // Ostatak koda...
 }
 ```
 
-2. Fade efekat na drugom registru, pinu 7:
-```cpp
-#include <ShiftRegister74HC595.h>
+Molimo vas da obratite pažnju na podešavanje vrednosti `dataPin`, `latchPin`, `clockPin`, `numRegisters` i `numPinsPerRegister` u skladu sa vašom konfiguracijom.
 
-const int dataPin = 2;
-const int latchPin = 3;
-const int clockPin = 4;
+Napomena: Ovo je samo osnovni primer, a biblioteka ima mnogo više funkcionalnosti koje možete istražiti.
 
-ShiftRegister74HC595 sr(dataPin, latchPin, clockPin, 1);
+## Podrška i povratne informacije
 
-void setup() {
-  sr.clearRegisters();
-  sr.updateRegisters();
-}
-
-void loop() {
-  sr.fadeEffect(0, 7, 2000);
-  delay(1000);
-}
-```
-
-3. Pulse efekat na trećem registru, pinu 2:
-```cpp
-#include <ShiftRegister74HC595.h>
-
-const int dataPin = 2;
-const int latchPin = 3;
-const int clockPin = 4;
-
-ShiftRegister74HC595 sr(dataPin, latchPin, clockPin, 1);
-
-void setup() {
-  sr.clearRegisters();
-  sr.updateRegisters();
-}
-
-void loop() {
-  sr.pulseEffect(0, 2, 1500);
-  delay(1000);
-}
-```
-
-4. Random blink efekat na svim registrima, pinu 3:
-```cpp
-#include <ShiftRegister74HC595.h>
-
-const int dataPin = 2;
-const int latchPin = 3;
-const int clockPin = 4;
-
-ShiftRegister74HC595 sr(dataPin, latchPin, clockPin, 3);
-
-void setup() {
-  sr.clearRegisters();
-  sr.updateRegisters();
-}
-
-void loop() {
-  sr.randomBlinkEffect(0, 3, 300);
-  delay(1000);
-}
-```
-
-5. Wave efekat preko svih pinova:
-```cpp
-#include <ShiftRegister74HC595.h>
-
-const int dataPin = 2;
-const int latchPin = 3;
-const int clockPin = 4;
-
-ShiftRegister74HC595 sr(dataPin, latchPin, clockPin, 3);
-
-void setup() {
-  sr.clearRegisters();
-  sr.updateRegisters();
-}
-
-void loop() {
-  sr.waveEffect(3000, 100);
-  delay(1000);
-}
-```
-
-**Napomena:** Uverite se da su shift registeri pravilno povezani sa odgovarajućim pinovima na Arduino ploči pre izvršavanja ovih primera.
-
-### Autor
-
-ShiftRegister74HC595 biblioteka je razvijena od strane [Radenka Bogdanovića](https://github.com/rasho/).
-
-### Doprinos
-
-Ako želite da doprinesete razvoju ShiftRegister74HC595 biblioteke, slobodno kreirajte *pull request* ili otvorite *issue* na [ShiftRegister74HC595 GitHub stranici](https://github.com/rasho/74HC595). Svi doprinosi su dobrodošli!
+Ako imate bilo kakva pitanja, problema ili predloge za poboljšanje biblioteke, slobodno otvorite problem na GitHub stranici projekta.
